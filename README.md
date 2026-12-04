@@ -17,43 +17,44 @@ The comparison identifies architecture changes, compliance regressions, evidence
 ## Technical architecture
 
 ```mermaid
+%%{init: {"htmlLabels": false, "flowchart": {"htmlLabels": false, "padding": 18, "nodeSpacing": 22, "rankSpacing": 28}}}%%
 flowchart TB
     subgraph Source["Evidence source"]
         direction LR
-        Config["Synthetic service config"] --> API["FastAPI simulator"]
+        Config["Synthetic config"] --> API["FastAPI simulator"]
     end
 
     subgraph Orchestration["On-demand orchestration"]
         direction LR
-        Demo["Demo runner<br/>Starts temporary simulators"] --> Runner["Assessment runner"]
+        Demo["Demo runner<br/>Temporary simulators"] --> Runner["Assessment runner"]
     end
 
     subgraph Discovery["Architectural discovery"]
         direction LR
-        HTTP["HTTP dependency discovery"] --> Graph["NetworkX graph + gaps"]
+        HTTP["HTTP discovery"] --> Graph["NetworkX graph<br/>Discovery gaps"]
     end
 
     subgraph Assurance["Assurance engine"]
         direction LR
-        Policy["JSON residency policy"] --> Validate["C001 validation"] --> Coverage["Carry forward prior coverage gaps"]
+        Policy["JSON policy"] --> Validate["C001 validation"] --> Coverage["Carry forward<br/>coverage gaps"]
     end
 
     subgraph Evidence["Historical evidence"]
         direction LR
-        Compare["Compare with prior snapshot"] --> History[("Local JSON history")]
+        Compare["Snapshot comparison"] --> History[("Local JSON history")]
     end
 
     subgraph Consumers["Consumer interface"]
         direction LR
         CLI["ClaimGuard CLI"]
-        UI["Streamlit dashboard"] --> Plotly["Plotly dependency graph"]
+        UI["Streamlit dashboard"] --> Plotly["Plotly graph"]
     end
 
-    Source -->|Local HTTP metadata| Discovery
+    Source -->|HTTP metadata| Discovery
     Orchestration -.-> Discovery
-    Discovery -->|Observed evidence| Assurance
-    Assurance -->|Effective status and findings| Evidence
-    Evidence -->|Saved snapshots| Consumers
+    Discovery -->|Observed graph| Assurance
+    Assurance -->|Status and findings| Evidence
+    Evidence -->|Snapshots| Consumers
 
     classDef source fill:#dcefe7,stroke:#588675,color:#142f27
     classDef orchestration fill:#e9edf2,stroke:#778699,color:#243247
