@@ -1,0 +1,82 @@
+[
+  {
+    "service_id": "gateway",
+    "service_name": "API Gateway",
+    "owner": "Edge Platform",
+    "service_type": "api_gateway",
+    "region": "eu-west-1",
+    "data_classification": "customer_content",
+    "persists_data": false,
+    "downstream_service_ids": ["app"]
+  },
+  {
+    "service_id": "app",
+    "service_name": "Application Service",
+    "owner": "Application Platform",
+    "service_type": "application_service",
+    "region": "eu-west-1",
+    "data_classification": "customer_content",
+    "persists_data": false,
+    "downstream_service_ids": ["primary-storage", "worker", "logging"]
+  },
+  {
+    "service_id": "primary-storage",
+    "service_name": "Primary Storage",
+    "owner": "Data Platform",
+    "service_type": "primary_storage",
+    "region": "eu-west-1",
+    "data_classification": "customer_content",
+    "persists_data": true,
+    "downstream_service_ids": ["replica", "backup"]
+  },
+  {
+    "service_id": "worker",
+    "service_name": "Background Worker",
+    "owner": "Application Platform",
+    "service_type": "background_worker",
+    "region": "eu-west-1",
+    "data_classification": "customer_content",
+    "persists_data": false,
+    "downstream_service_ids": ["primary-storage", "logging"]
+  },
+  {
+    "service_id": "logging",
+    "service_name": "Logging Service",
+    "owner": "Observability",
+    "service_type": "logging_service",
+    "region": "eu-west-1",
+    "data_classification": "customer_content",
+    "persists_data": false,
+    "downstream_service_ids": ["log-storage"]
+  },
+  {
+    "service_id": "replica",
+    "service_name": "Storage Replica",
+    "owner": "Data Platform",
+    "service_type": "storage_replica",
+    "region": "eu-central-1",
+    "data_classification": "customer_content",
+    "persists_data": true,
+    "downstream_service_ids": []
+  },
+  {
+    "service_id": "backup",
+    "service_name": "Backup Service",
+    "owner": "Data Protection",
+    "service_type": "backup_service",
+    "region": "eu-central-1",
+    "data_classification": "customer_content",
+    "persists_data": true,
+    "downstream_service_ids": []
+  },
+  {
+    "service_id": "log-storage",
+    "service_name": "Persistent Log Storage",
+    "owner": "Observability",
+    "service_type": "persistent_log_storage",
+    "region": "eu-west-1",
+    "data_classification": "customer_content",
+    "persists_data": true,
+    "downstream_service_ids": []
+  }
+]

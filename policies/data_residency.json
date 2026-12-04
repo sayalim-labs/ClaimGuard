@@ -1,0 +1,10 @@
+{
+  "claim_id": "C001",
+  "claim_description": "Eligible customer content must be stored exclusively within approved EU regions: eu-west-1 and eu-central-1.",
+  "approved_regions": ["eu-west-1", "eu-central-1"],
+  "applicable_data_classifications": ["customer_content"],
+  "storage_scope": {
+    "persists_data": true,
+    "includes": ["primary storage", "storage replicas", "backups", "persistent logs"]
+  }
+}
