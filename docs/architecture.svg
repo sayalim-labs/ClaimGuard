@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="428" viewBox="0 0 900 428" role="img" aria-labelledby="title desc">
+  <title id="title">ClaimGuard technical architecture</title>
+  <desc id="desc">Synthetic FastAPI metadata and on-demand orchestration independently feed HTTP discovery. Discovery feeds C001 validation and coverage safeguards. Assessments are compared and saved in local JSON history, then presented through the CLI and the Streamlit dashboard with its Plotly graph.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 7 7" refX="6" refY="3.5" markerWidth="7" markerHeight="7" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 7 3.5 0 7Z" fill="#62778c"/>
+    </marker>
+  </defs>
+  <g fill="none" stroke="#62778c" stroke-width="1.4" marker-end="url(#arrow)">
+    <path d="M30 35 H14 V177 H28"/>
+    <path d="M450 131 V146" stroke-dasharray="3 2"/>
+    <path d="M450 202 V217"/>
+    <path d="M450 274 V289"/>
+    <path d="M450 346 V361"/>
+  </g>
+  <g font-family="system-ui, -apple-system, sans-serif" text-anchor="middle">
+    <g id="layer-1" fill="#142f27">
+      <rect x="30" y="6" width="840" height="54" rx="7" fill="#dcefe7" stroke="#588675"/>
+      <text x="450" y="22" font-size="12" font-weight="700">Evidence source</text>
+      <rect x="244" y="29" width="180" height="24" rx="4" fill="#fff" fill-opacity=".7" stroke="#588675" stroke-opacity=".65"/>
+      <text x="334" y="45" font-size="12" font-weight="550">Synthetic service config</text>
+      <rect x="476" y="29" width="180" height="24" rx="4" fill="#fff" fill-opacity=".7" stroke="#588675" stroke-opacity=".65"/>
+      <text x="566" y="45" font-size="12" font-weight="550">FastAPI simulator</text>
+      <path d="M430 41 H470" stroke="#62778c" stroke-width="1.4" marker-end="url(#arrow)"/>
+    </g>
+    <g id="layer-2" fill="#243247">
+      <rect x="30" y="78" width="840" height="54" rx="7" fill="#e9edf2" stroke="#778699"/>
+      <text x="450" y="94" font-size="12" font-weight="700">On-demand orchestration</text>
+      <rect x="224" y="101" width="220" height="24" rx="4" fill="#fff" fill-opacity=".7" stroke="#778699" stroke-opacity=".65"/>
+      <text x="334" y="117" font-size="12" font-weight="550">Demo runner · local simulators</text>
+      <rect x="496" y="101" width="160" height="24" rx="4" fill="#fff" fill-opacity=".7" stroke="#778699" stroke-opacity=".65"/>
+      <text x="576" y="117" font-size="12" font-weight="550">Assessment runner</text>
+      <path d="M450 113 H490" stroke="#62778c" stroke-width="1.4" marker-end="url(#arrow)"/>
+    </g>
+    <g id="layer-3" fill="#172e43">
+      <rect x="30" y="150" width="840" height="54" rx="7" fill="#dcecf7" stroke="#597f9e"/>
+      <text x="450" y="166" font-size="12" font-weight="700">Architectural discovery</text>
+      <rect x="207" y="173" width="181" height="24" rx="4" fill="#fff" fill-opacity=".7" stroke="#597f9e" stroke-opacity=".65"/>
+      <text x="297.5" y="189" font-size="12" font-weight="550">HTTP dependency discovery</text>
+      <rect x="432" y="173" width="253" height="24" rx="4" fill="#fff" fill-opacity=".7" stroke="#597f9e" stroke-opacity=".65"/>
+      <text x="558.5" y="189" font-size="12" font-weight="550">NetworkX graph + discovery gaps</text>
+      <path d="M394 185 H426" stroke="#62778c" stroke-width="1.4" marker-end="url(#arrow)"/>
+    </g>
+    <g id="layer-4" fill="#302448">
+      <rect x="30" y="222" width="840" height="54" rx="7" fill="#e8e3f5" stroke="#8170a1"/>
+      <text x="450" y="238" font-size="12" font-weight="700">Assurance engine</text>
+      <rect x="159" y="245" width="146" height="24" rx="4" fill="#fff" fill-opacity=".7" stroke="#8170a1" stroke-opacity=".65"/>
+      <text x="232" y="261" font-size="12" font-weight="550">JSON residency policy</text>
+      <rect x="357" y="245" width="143" height="24" rx="4" fill="#fff" fill-opacity=".7" stroke="#8170a1" stroke-opacity=".65"/>
+      <text x="428.5" y="261" font-size="12" font-weight="550">C001 validation</text>
+      <rect x="552" y="245" width="189" height="24" rx="4" fill="#fff" fill-opacity=".7" stroke="#8170a1" stroke-opacity=".65"/>
+      <text x="646.5" y="261" font-size="12" font-weight="550">Carry forward coverage gaps</text>
+      <path d="M311 257 H351" stroke="#62778c" stroke-width="1.4" marker-end="url(#arrow)"/>
+      <path d="M506 257 H546" stroke="#62778c" stroke-width="1.4" marker-end="url(#arrow)"/>
+    </g>
+    <g id="layer-5" fill="#3d301b">
+      <rect x="30" y="294" width="840" height="54" rx="7" fill="#f4ead7" stroke="#97815b"/>
+      <text x="450" y="310" font-size="12" font-weight="700">Historical evidence</text>
+      <rect x="247" y="317" width="178" height="24" rx="4" fill="#fff" fill-opacity=".7" stroke="#97815b" stroke-opacity=".65"/>
+      <text x="336" y="333" font-size="12" font-weight="550">Snapshot comparison</text>
+      <rect x="477" y="317" width="176" height="24" rx="4" fill="#fff" fill-opacity=".7" stroke="#97815b" stroke-opacity=".65"/>
+      <text x="565" y="333" font-size="12" font-weight="550">Local JSON history</text>
+      <path d="M431 329 H471" stroke="#62778c" stroke-width="1.4" marker-end="url(#arrow)"/>
+    </g>
+    <g id="layer-6" fill="#1a3140">
+      <rect x="30" y="366" width="840" height="54" rx="7" fill="#e1ebf1" stroke="#607d91"/>
+      <text x="450" y="382" font-size="12" font-weight="700">Consumer interface</text>
+      <rect x="173" y="389" width="156" height="24" rx="4" fill="#fff" fill-opacity=".7" stroke="#607d91" stroke-opacity=".65"/>
+      <text x="251" y="405" font-size="12" font-weight="550">ClaimGuard CLI</text>
+      <rect x="377" y="389" width="162" height="24" rx="4" fill="#fff" fill-opacity=".7" stroke="#607d91" stroke-opacity=".65"/>
+      <text x="458" y="405" font-size="12" font-weight="550">Streamlit dashboard</text>
+      <rect x="591" y="389" width="136" height="24" rx="4" fill="#fff" fill-opacity=".7" stroke="#607d91" stroke-opacity=".65"/>
+      <text x="659" y="405" font-size="12" font-weight="550">Plotly graph</text>
+      <path d="M545 401 H585" stroke="#62778c" stroke-width="1.4" marker-end="url(#arrow)"/>
+    </g>
+    <rect x="25" y="65" width="93" height="13" rx="3" fill="#e9eef4"/>
+    <text x="71.5" y="74.5" font-size="9.5" font-weight="600" fill="#30435a">HTTP metadata</text>
+    <rect x="460" y="206" width="98" height="13" rx="3" fill="#e9eef4"/>
+    <text x="509" y="215.5" font-size="9.5" font-weight="600" fill="#30435a">Observed graph</text>
+    <rect x="460" y="278" width="119" height="13" rx="3" fill="#e9eef4"/>
+    <text x="519.5" y="287.5" font-size="9.5" font-weight="600" fill="#30435a">Status and findings</text>
+    <rect x="460" y="350" width="68" height="13" rx="3" fill="#e9eef4"/>
+    <text x="494" y="359.5" font-size="9.5" font-weight="600" fill="#30435a">Snapshots</text>
+  </g>
+</svg>
