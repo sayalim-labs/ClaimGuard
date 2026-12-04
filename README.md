@@ -17,26 +17,64 @@ The comparison identifies architecture changes, compliance regressions, evidence
 ## Technical architecture
 
 ```mermaid
-flowchart TD
-    CLI["ClaimGuard CLI"] --> Runner["Assessment runner"]
-    UI["Streamlit dashboard"] -->|Run demo| Demo["Four-scenario demo runner"]
-    CLI -->|Run demo| Demo
-    Demo -->|Start isolated localhost simulator| API
-    Demo --> Runner
-    Runner --> Discovery["HTTP dependency discovery"]
-    Services["Synthetic service configuration"] --> API["FastAPI simulator"]
-    Discovery -->|GET gateway and downstream services| API
-    API -->|Service metadata| Discovery
-    Discovery --> Graph["NetworkX graph and discovery gaps"]
-    Graph --> Validation["C001 validation"]
-    Policy["JSON residency policy"] --> Validation
-    Validation --> Finalize["Apply historical coverage safeguards and compare"]
-    History[("Local JSON assessment history")] -->|Previous evidence| Finalize
-    Finalize -->|Save new snapshot| History
-    Finalize -->|Print findings and status| CLI
-    History -->|List and compare snapshots| CLI
-    History -->|Read evidence and timeline| UI
-    UI --> Plotly["Plotly dependency graph"]
+flowchart TB
+    subgraph Source["Evidence source"]
+        direction LR
+        Config["Synthetic service config"] --> API["FastAPI simulator"]
+    end
+
+    subgraph Orchestration["On-demand orchestration"]
+        direction LR
+        Demo["Demo runner<br/>Starts temporary simulators"] --> Runner["Assessment runner"]
+    end
+
+    subgraph Discovery["Architectural discovery"]
+        direction LR
+        HTTP["HTTP dependency discovery"] --> Graph["NetworkX graph + gaps"]
+    end
+
+    subgraph Assurance["Assurance engine"]
+        direction LR
+        Policy["JSON residency policy"] --> Validate["C001 validation"] --> Coverage["Carry forward prior coverage gaps"]
+    end
+
+    subgraph Evidence["Historical evidence"]
+        direction LR
+        Compare["Compare with prior snapshot"] --> History[("Local JSON history")]
+    end
+
+    subgraph Consumers["Consumer interface"]
+        direction LR
+        CLI["ClaimGuard CLI"]
+        UI["Streamlit dashboard"] --> Plotly["Plotly dependency graph"]
+    end
+
+    Source -->|Local HTTP metadata| Discovery
+    Orchestration -.-> Discovery
+    Discovery -->|Observed evidence| Assurance
+    Assurance -->|Effective status and findings| Evidence
+    Evidence -->|Saved snapshots| Consumers
+
+    classDef source fill:#dcefe7,stroke:#588675,color:#142f27
+    classDef orchestration fill:#e9edf2,stroke:#778699,color:#243247
+    classDef discovery fill:#dcecf7,stroke:#597f9e,color:#172e43
+    classDef assurance fill:#e8e3f5,stroke:#8170a1,color:#302448
+    classDef evidence fill:#f4ead7,stroke:#97815b,color:#3d301b
+    classDef consumers fill:#e1ebf1,stroke:#607d91,color:#1a3140
+
+    class Config,API source
+    class Demo,Runner orchestration
+    class HTTP,Graph discovery
+    class Policy,Validate,Coverage assurance
+    class Compare,History evidence
+    class CLI,UI,Plotly consumers
+
+    style Source fill:transparent,stroke:#588675
+    style Orchestration fill:transparent,stroke:#778699
+    style Discovery fill:transparent,stroke:#597f9e
+    style Assurance fill:transparent,stroke:#8170a1
+    style Evidence fill:transparent,stroke:#97815b
+    style Consumers fill:transparent,stroke:#607d91
 ```
 
 - `simulator/services.json` defines eight synthetic components served by one FastAPI process. Each component lists downstream IDs. The primary store, replica, backup, and persistent log store start in approved regions. The scenario assumes persistent logs may contain eligible customer content.
